@@ -7,10 +7,10 @@
 # XMLHttpRequest使用
 ## 1 请求(Request)
 ###  1.1 open()方法
- open(method, url [, async = true [, username = null [, password = null]]])，
+ open(method, url [, async = true [, username = null [, password = null]]])，设置请求的方法名，请求的url和异步标志。
  * method:指定请求的方法名，取值有"CONNECT, DELETE, GET, HEAD, OPTIONS, POST, PUT, TRACE,  TRACK",大小写不敏感；
  * url：请求的路径；
- * async:是否异步，布尔值，true表示异步，false表示同步；
+ * async:表示请求是否异步，布尔值，true表示异步请求，false表示同步请求；
  * username:用户名，标识一个用户；
  * password:密码，标识一个用户的凭证；
 
@@ -19,4 +19,28 @@
 * 第一个参数header大小写不敏感，例如可以写成content-type，也可以写成Content-Type，甚至写成content-Type。
 * setRequestHeader必须在open()方法之后，send()方法之前调用，否则会抛错InvalidStateError。
 * setRequestHeader可以调用多次，最终的值不会采用覆盖override的方式，而是采用追加append的方式。
+
+### 1.3 设置请求的超时时间
+通过设置timeout属性来设置请求的超时时间，主动结束终止请求。
+* 单位：milliseconds 毫秒。
+* 默认值：0，即不设置超时。
+* 从请求开始算起，若超过timeout时间请求还没有结束（包括成功或失败），则会触发ontimeout事件，主动结束该请求。
+* 请求开始是指调用send()方法的时刻，可以在send()之后再设置timeout值，但是计时起点还是调用send()方法的时刻。
+* 请求结束是指loadend事件触发的时刻。
+* 当请求为同步请求时，timeout的值必须设置为0，否则会抛错。
+
+### 1.4 send()方法
+ send([data = null]),发送请求，参数data用于设置请求的entity body。
+* data可选类型有"ArrayBuffer,Blob,Document,document,string,FormData,null"。
+* 当请求方法是GET或HEAD的时候，data参数的值会被忽略。
+* data参数的数据类型会影响请求头部content-type的默认值：
+
+
+
+
+
+
+
+
+
         
