@@ -39,19 +39,20 @@
    + 如果data是 FormData 类型，content-type默认值为multipart/form-data; boundary=[xxx]
    + 如果data是其他类型，则不会设置content-type的默认值
 * 在断网状态下调用send()方法，会抛错，抛错后程序不会继续执行后面的代码，所用调用send()方法时，应该用try-catch捕捉错误。
-    try{
-         xhr.send(data);
-    }catch(e){
-         //do something
-    }
-   
+    `try{`
+         `xhr.send(data);`
+    `}catch(e){`
+         `//do something`
+    `}`
 
-
-
-
-
-
-
+### 1.5 请求的当前状态readyState
+属性readyState表示请求的当前状态，是只读属性，总共有5种值。每次readyState的值发生变化时，都会触发xhr.onreadystatechange事件。
+值	状态	描述
+0	UNSENT (初始状态，未打开)	此时xhr对象被成功构造，open()方法还未被调用
+1	OPENED (已打开，未发送)	open()方法已被成功调用，send()方法还未被调用。注意：只有xhr处于OPENED状态，才能调用xhr.setRequestHeader()和xhr.send(),否则会报错
+2	HEADERS_RECEIVED (已获取响应头)	send()方法已经被调用, 响应头和响应状态已经返回
+3	LOADING (正在下载响应体)	响应体(response entity body)正在下载中，此状态下通过xhr.response可能已经有了响应数据
+4	DONE (整个数据传输过程结束)	整个数据传输过程结束，不管本次请求是成功还是失败
 
 
         
