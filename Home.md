@@ -13,6 +13,7 @@
  * async:是否异步，布尔值，true表示异步，false表示同步；
  * username:用户名，标识一个用户；
  * password:密码，标识一个用户的凭证；
+
 ###  1.2 设置request header
 可以使用setRequestHeader(header, value)来设置一些请求的头部信息。
 * 第一个参数header大小写不敏感，例如可以写成content-type，也可以写成Content-Type，甚至写成content-Type。
