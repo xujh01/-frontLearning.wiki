@@ -4,8 +4,11 @@
 * 不能发送二进制文件（如图片、视频、音频等），只能发送纯文本数据；
 * 在发送和获取数据的过程中，无法实时获取进度信息，只能判断是否完成；
 # XMLHttpRequest使用
+
 ## 1 请求(Request)
+
 ###  1.2 设置request header
+
 可以使用setRequestHeader(header, value)来设置一些请求的头部信息。
 *第一个参数header大小写不敏感，例如可以写成content-type，也可以写成Content-Type，甚至写成content-Type。
 *setRequestHeader必须在open()方法之后，send()方法之前调用，否则会抛错InvalidStateError。
