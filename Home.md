@@ -5,6 +5,6 @@
 * 在发送和获取数据的过程中，无法实时获取进度信息，只能判断是否完成；
 # XMLHttpRequest使用
     function sendAjax() {
-          //创建xhr对象 
-          var xhr = new XMLHttpRequest();
+        //创建xhr对象 
+        var xhr = new XMLHttpRequest();
     }
