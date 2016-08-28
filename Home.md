@@ -8,10 +8,8 @@
 ## 1 请求(Request)
 
 ###  1.2 设置request header
-
 可以使用setRequestHeader(header, value)来设置一些请求的头部信息。
-
-*第一个参数header大小写不敏感，例如可以写成content-type，也可以写成Content-Type，甚至写成content-Type。
-*setRequestHeader必须在open()方法之后，send()方法之前调用，否则会抛错InvalidStateError。
-*setRequestHeader可以调用多次，最终的值不会采用覆盖override的方式，而是采用追加append的方式。
+* 第一个参数header大小写不敏感，例如可以写成content-type，也可以写成Content-Type，甚至写成content-Type。
+* setRequestHeader必须在open()方法之后，send()方法之前调用，否则会抛错InvalidStateError。
+* setRequestHeader可以调用多次，最终的值不会采用覆盖override的方式，而是采用追加append的方式。
         
