@@ -31,9 +31,13 @@
 
 ### 1.4 send()方法
  send([data = null]),发送请求，参数data用于设置请求的entity body。
-* data可选类型有"ArrayBuffer,Blob,Document,document,string,FormData,null"。
+* data可选类型有"ArrayBuffer,Blob,Document,string,FormData,null"。
 * 当请求方法是GET或HEAD的时候，data参数的值会被忽略。
 * data参数的数据类型会影响请求头部content-type的默认值：
+   + 如果data是 Document 类型，同时也是HTML Document类型，则content-type默认值为text/html;charset=UTF-8;否则为application/xml;charset=UTF-8；
+   + 如果data是 DOMString 类型，content-type默认值为text/plain;charset=UTF-8；
+   + 如果data是 FormData 类型，content-type默认值为multipart/form-data; boundary=[xxx]
+   + 如果data是其他类型，则不会设置content-type的默认值
 
 
 
