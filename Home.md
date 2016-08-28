@@ -52,6 +52,9 @@
 * HEADERS_RECEIVED (2):	    已获取响应头，send()方法已经被调用, 响应头和响应状态已经返回
 * LOADING (3):	      正在下载响应体，响应体(response entity body)正在下载中，此状态下通过xhr.response可能已经有了响应数据
 * DONE(4):             整个数据传输过程结束，不管本次请求是成功还是失败
+### 1.6 withCredentials属性
+    当浏览器在发送跨域请求的时候，该属性用于确定浏览器能否发送认证信息（credentials），例如"cookies"。属性值为true时，可以发送；为false时，不能发送，默认值为false.
+    cookies也是一种认证信息，在跨域请求中，client端必须手动设置xhr.withCredentials=true，且server端必须设置response header中Access-Control-Allow-Credentials的值为true），这样浏览器才会自动将cookie加在request header中。另外要注意一点，server端一定不能将Access-Control-Allow-Origin设置为*，否则就会面临攻击危险。
 
 
         
