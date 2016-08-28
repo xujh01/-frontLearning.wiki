@@ -30,7 +30,7 @@
 * 当请求为同步请求时，timeout的值必须设置为0，否则会抛错。
 
 ### 1.4 send()方法
- send([data = null]),发送请求，参数data用于设置请求的entity body。
+ send([data = null]),发送请求，参数data用于设置请求体(request entity body)。
 * data可选类型有"ArrayBuffer,Blob,Document,string,FormData,null"。
 * 当请求方法是GET或HEAD的时候，data参数的值会被忽略。
 * data参数的数据类型会影响请求头部content-type的默认值：
@@ -46,13 +46,12 @@
     `}`
 
 ### 1.5 请求的当前状态readyState
-属性readyState表示请求的当前状态，是只读属性，总共有5种值。每次readyState的值发生变化时，都会触发xhr.onreadystatechange事件。
-值	状态	描述
-0	UNSENT (初始状态，未打开)	此时xhr对象被成功构造，open()方法还未被调用
-1	OPENED (已打开，未发送)	open()方法已被成功调用，send()方法还未被调用。注意：只有xhr处于OPENED状态，才能调用xhr.setRequestHeader()和xhr.send(),否则会报错
-2	HEADERS_RECEIVED (已获取响应头)	send()方法已经被调用, 响应头和响应状态已经返回
-3	LOADING (正在下载响应体)	响应体(response entity body)正在下载中，此状态下通过xhr.response可能已经有了响应数据
-4	DONE (整个数据传输过程结束)	整个数据传输过程结束，不管本次请求是成功还是失败
+属性readyState表示请求的当前状态，是只读属性，总共有5种状态，每种状态对应一个整数值。每次readyState的值发生变化时，都会触发xhr.onreadystatechange事件。
+* UNSENT(0)	初始状态，未打开，此时xhr对象被成功构造，open()方法还未被调用
+* OPENED (1)	已打开，未发送，open()方法已被成功调用，send()方法还未被调用。注意：只有xhr处于OPENED状态，才能调用xhr.setRequestHeader()和xhr.send(),否则会报错
+* HEADERS_RECEIVED (2)	 已获取响应头，send()方法已经被调用, 响应头和响应状态已经返回
+* LOADING (3)	正在下载响应体，响应体(response entity body)正在下载中，此状态下通过xhr.response可能已经有了响应数据
+* DONE(4) 整个数据传输过程结束，不管本次请求是成功还是失败
 
 
         
