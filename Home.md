@@ -38,6 +38,13 @@
    + 如果data是 DOMString 类型，content-type默认值为text/plain;charset=UTF-8；
    + 如果data是 FormData 类型，content-type默认值为multipart/form-data; boundary=[xxx]
    + 如果data是其他类型，则不会设置content-type的默认值
+* 在断网状态下调用send()方法，会抛错，抛错后程序不会继续执行后面的代码，所用调用send()方法时，应该用try-catch捕捉错误。
+    try{
+         xhr.send(data);
+    }catch(e){
+         //do something
+    }
+   
 
 
 
