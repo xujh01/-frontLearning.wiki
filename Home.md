@@ -137,16 +137,25 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 
 ### 事件触发顺序
 当请求一切正常时，相关的事件触发顺序如下：
+
 1. 触发xhr.onreadystatechange(之后每次readyState变化时，都会触发一次)
+
 2. 触发xhr.onloadstart
    //上传阶段开始：
+
 3. 触发xhr.upload.onloadstart
+
 4. 触发xhr.upload.onprogress
+
 5. 触发xhr.upload.onload
+
 6. xhr.upload.onloadend
    //上传结束，下载阶段开始：
+
 7. 触发xhr.onprogress
+
 8. 触发xhr.onload
+
 9. 触发xhr.onloadend
 
 
