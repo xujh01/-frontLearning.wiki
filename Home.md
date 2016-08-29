@@ -57,7 +57,7 @@
     当浏览器在发送跨域请求的时候，该属性用于确定浏览器能否发送认证信息（credentials），例如"cookies"。属性值为true时，可以发送；为false时，不能发送，默认值为false.
     cookies也是一种认证信息，在跨域请求中，client端必须手动设置withCredentials=true，且server端必须设置response header中Access-Control-Allow-Credentials的值为true），这样浏览器才会自动将cookie加在request header中。另外要注意一点，server端一定不能将Access-Control-Allow-Origin设置为*，否则就会面临攻击危险。
 
-## response(响应）
+## 2 response(响应）
 ### 1.1 获取响应的http状态码
     获取http状态的属性有status和statusText,前者是数字形式，后者是文本形式。
 * 如果当前请求状态为UNSENT或OPEND，返回为0
@@ -96,8 +96,9 @@ XMLHttpRequest提供了3个属性来获取请求返回的数据，分别是：re
   + 只有当 responseType 为"text"、""、"document"时，xhr对象上才有此属性，此时才能调用xhr.responseXML，否则抛错
   + 只有当请求成功且返回数据被正确解析时，才能拿到正确值。以下3种情况下值都为null：请求未完成、请求失败、请求成功但返回数据无法被正确解析时
 
-## 事件
+## 3事件
 xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
+
 `interface XMLHttpRequestEventTarget : EventTarget {`
   `// event handlers`
   `attribute EventHandler onloadstart;`
