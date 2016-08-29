@@ -67,9 +67,9 @@
     指定响应的数据类型（content-type）方法两种：调用overrideMimeType(type)和设置responseType属性。
 *  overrideMimeType()是XMLHttpRequest level 1 提供的方法，responseType是XMLHttpRequest level 2 新增的属性，用来取代overrideMimeType()，overrideMimeType()能做到的responseType都能做到。
 *  responseType可以设置以下值：
-+ "": String字符串，默认值（即不设置responseType）;
-+ "text": String字符串;
-+ "document":Document对象,希望返回 XML 格式数据时使用;
-+ "json":javascript 对象，存在兼容性问题，IE10/IE11不支持;
-+ "blob":Blob对象;
-+ "arrayBuffer":ArrayBuffer对象
+   + "": String字符串，默认值（即不设置responseType）;
+   + "text": String字符串;
+   + "document":Document对象,希望返回 XML 格式数据时使用;
+   + "json":javascript 对象，存在兼容性问题，IE10/IE11不支持;
+   + "blob":Blob对象;
+   + "arrayBuffer":ArrayBuffer对象
