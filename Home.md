@@ -58,12 +58,18 @@
     cookies也是一种认证信息，在跨域请求中，client端必须手动设置withCredentials=true，且server端必须设置response header中Access-Control-Allow-Credentials的值为true），这样浏览器才会自动将cookie加在request header中。另外要注意一点，server端一定不能将Access-Control-Allow-Origin设置为*，否则就会面临攻击危险。
 
 ## response(响应）
-### 1.1 获取响应头部（response header）
+### 1.1 获取响应的http状态码
+    获取http状态的属性有status和statusText,前者是数字形式，后者是文本形式。
+* 如果当前请求状态为UNSENT或OPEND，返回为0
+* 如果请求失败，返回0
+* 其他情况，返回http状态码
+
+### 1.2 获取响应头部（response header）
     获取响应头部的方法有两个：getAllResponseHeaders和getResponseHeader。
 * getAllResponseHeaders是获取 response 中**限制以外**（即被视为safe）的所有header字段，不是全部字段。
 * getResponseHeader是获取response 中**限制以外**的某个指定 header 字段的值，否则会抛Refused to get unsafe header的错误。另外header参数不区分大小写。
 
-### 1.2 指定response的数据类型
+### 1.3 指定response的数据类型
     指定响应的数据类型（content-type）方法两种：调用overrideMimeType(type)和设置responseType属性。
 *  overrideMimeType()是XMLHttpRequest level 1 提供的方法，responseType是XMLHttpRequest level 2 新增的属性，用来取代overrideMimeType()，overrideMimeType()能做到的responseType都能做到。
 *  responseType可以设置以下值：
@@ -73,3 +79,19 @@
    + "json":javascript 对象，存在兼容性问题，IE10/IE11不支持;
    + "blob":Blob对象;
    + "arrayBuffer":ArrayBuffer对象
+* 如果当前请求状态为LOADING或DONE，调用overrideMimeType()或设置responseType抛错。
+
+### 1.4 获取响应(response)数据
+XMLHttpRequest提供了3个属性来获取请求返回的数据，分别是：response、esponseText、responseXML。
+* response
+  + 默认值：空字符串""
+  + 当请求完成时，此属性才有正确的值
+  + 请求未完成时，此属性的值可能是""或者 null，具体与 responseType有关：当responseType为""或"text"时，值为""；responseType为其他值时，值为 null
+* responseText
+  + 默认值为空字符串""
+  + 只有当 responseType 为"text"、""时，xhr对象上才有此属性，此时才能调用responseText，否则抛错
+  + 只有当请求成功时，才能拿到正确值。以下2种情况下值都为空字符串""：请求未完成、请求失败
+* responseXML
+  + 默认值为 null
+  + 只有当 responseType 为"text"、""、"document"时，xhr对象上才有此属性，此时才能调用xhr.responseXML，否则抛错
+  + 只有当请求成功且返回数据被正确解析时，才能拿到正确值。以下3种情况下值都为null：请求未完成、请求失败、请求成功但返回数据无法被正确解析时
