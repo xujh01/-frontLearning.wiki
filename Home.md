@@ -158,5 +158,22 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 
 9. 触发xhr.onloadend
 
+### 发生abort/timeout/error异常的处理
+在请求的过程中，有可能发生 abort/timeout/error这3种异常。一旦发生这些异常，后续处理如下：
+
+1. 一旦发生abort或timeout或error异常，先立即中止当前请求
+
+2. 将 readystate 置为4，并触发 xhr.onreadystatechange事件
+
+3. 如果上传阶段还没有结束，则依次触发以下事件：
+   + xhr.upload.onprogress
+   + xhr.upload.[onabort或ontimeout或onerror]
+   + xhr.upload.onloadend
+
+4. 触发 xhr.onprogress事件
+
+5. 触发 xhr.[onabort或ontimeout或onerror]事件
+
+6. 触发xhr.onloadend 事件
 
 
