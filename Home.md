@@ -96,7 +96,7 @@ XMLHttpRequest提供了3个属性来获取请求返回的数据，分别是：re
   + 只有当 responseType 为"text"、""、"document"时，xhr对象上才有此属性，此时才能调用xhr.responseXML，否则抛错
   + 只有当请求成功且返回数据被正确解析时，才能拿到正确值。以下3种情况下值都为null：请求未完成、请求失败、请求成功但返回数据无法被正确解析时
 
-## 3事件
+## 3 事件
 xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 
 `interface XMLHttpRequestEventTarget : EventTarget {`
@@ -119,3 +119,15 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
   `attribute EventHandler onreadystatechange;`
   `readonly attribute XMLHttpRequestUpload upload;`
 `};`
+
+1. XMLHttpRequestEventTarget接口定义了7个事件：
+   + onloadstart
+   + onprogress
+   + onabort
+   + ontimeout
+   + onload
+   + onloadend
+2. 每一个XMLHttpRequest里面都有一个upload属性，而upload是一个XMLHttpRequestUpload对象。
+3. XMLHttpRequest和XMLHttpRequestUpload都继承了同一个XMLHttpRequestEventTarget接口，所以xhr和xhr.upload都有第一条列举的7个事件
+4. onreadystatechange是XMLHttpRequest独有的事件
+总结：xhr一共有8个相关事件：7个XMLHttpRequestEventTarget事件+1个独有的onreadystatechange事件；而xhr.upload只有7个XMLHttpRequestEventTarget事件。
