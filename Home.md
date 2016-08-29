@@ -113,14 +113,22 @@ XMLHttpRequest提供了3个属性来获取请求返回的数据，分别是：re
 xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 
 `interface XMLHttpRequestEventTarget : EventTarget {`
+
   `// event handlers`
   `attribute EventHandler onloadstart;`
+
   `attribute EventHandler onprogress;`
+
   `attribute EventHandler onabort;`
+
   `attribute EventHandler onerror;`
+
   `attribute EventHandler onload;`
+
   `attribute EventHandler ontimeout;`
+
   `attribute EventHandler onloadend;`
+
 `};`
 
 `interface XMLHttpRequestUpload : XMLHttpRequestEventTarget {`
@@ -128,8 +136,10 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 `};`
 
 `interface XMLHttpRequest : XMLHttpRequestEventTarget {`
+
   `// event handler`
   `attribute EventHandler onreadystatechange;`
+
   `readonly attribute XMLHttpRequestUpload upload;`
 `};`
 
