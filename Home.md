@@ -95,3 +95,26 @@ XMLHttpRequest提供了3个属性来获取请求返回的数据，分别是：re
   + 默认值为 null
   + 只有当 responseType 为"text"、""、"document"时，xhr对象上才有此属性，此时才能调用xhr.responseXML，否则抛错
   + 只有当请求成功且返回数据被正确解析时，才能拿到正确值。以下3种情况下值都为null：请求未完成、请求失败、请求成功但返回数据无法被正确解析时
+
+## 事件
+xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
+`interface XMLHttpRequestEventTarget : EventTarget {`
+  `// event handlers`
+  `attribute EventHandler onloadstart;`
+  `attribute EventHandler onprogress;`
+  `attribute EventHandler onabort;`
+  `attribute EventHandler onerror;`
+  `attribute EventHandler onload;`
+  `attribute EventHandler ontimeout;`
+  `attribute EventHandler onloadend;`
+`};`
+
+`interface XMLHttpRequestUpload : XMLHttpRequestEventTarget {`
+
+`};`
+
+`interface XMLHttpRequest : XMLHttpRequestEventTarget {`
+  `// event handler`
+  `attribute EventHandler onreadystatechange;`
+  `readonly attribute XMLHttpRequestUpload upload;`
+`};`
