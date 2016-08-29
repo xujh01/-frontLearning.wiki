@@ -62,6 +62,7 @@
     获取响应头部的方法有两个：getAllResponseHeaders和getResponseHeader。
 * getAllResponseHeaders是获取 response 中**限制以外**（即被视为safe）的所有header字段，不是全部字段。
 * getResponseHeader是获取response 中**限制以外**的某个指定 header 字段的值，否则会抛Refused to get unsafe header的错误。另外header参数不区分大小写。
+
 ### 1.2 指定response的数据类型
     指定响应的数据类型（content-type）方法两种：调用overrideMimeType(type)和设置responseType属性。
 *  overrideMimeType()是XMLHttpRequest level 1 提供的方法，responseType是XMLHttpRequest level 2 新增的属性，用来取代overrideMimeType()，overrideMimeType()能做到的responseType都能做到。
