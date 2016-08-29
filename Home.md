@@ -57,5 +57,18 @@
     当浏览器在发送跨域请求的时候，该属性用于确定浏览器能否发送认证信息（credentials），例如"cookies"。属性值为true时，可以发送；为false时，不能发送，默认值为false.
     cookies也是一种认证信息，在跨域请求中，client端必须手动设置withCredentials=true，且server端必须设置response header中Access-Control-Allow-Credentials的值为true），这样浏览器才会自动将cookie加在request header中。另外要注意一点，server端一定不能将Access-Control-Allow-Origin设置为*，否则就会面临攻击危险。
 
-
-        
+## response(响应）
+### 1.1 获取响应头部（response header）
+    获取响应头部的方法有两个：getAllResponseHeaders和getResponseHeader。
+* getAllResponseHeaders是获取 response 中**限制以外**（即被视为safe）的所有header字段，不是全部字段。
+* getResponseHeader是获取response 中**限制以外**的某个指定 header 字段的值，否则会抛Refused to get unsafe header的错误。另外header参数不区分大小写。
+### 1.2 指定response的数据类型
+    指定响应的数据类型（content-type）方法两种：调用overrideMimeType(type)和设置responseType属性。
+*  overrideMimeType()是XMLHttpRequest level 1 提供的方法，responseType是XMLHttpRequest level 2 新增的属性，用来取代overrideMimeType()，overrideMimeType()能做到的responseType都能做到。
+*  responseType可以设置以下值：
++ "": String字符串，默认值（即不设置responseType）;
++ "text": String字符串;
++ "document":Document对象,希望返回 XML 格式数据时使用;
++ "json":javascript 对象，存在兼容性问题，IE10/IE11不支持;
++ "blob":Blob对象;
++ "arrayBuffer":ArrayBuffer对象
