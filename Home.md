@@ -13,7 +13,10 @@
  open(method, url [, async = true [, username = null [, password = null]]])，设置请求的方法名，请求的url和异步标志。
  * method:指定请求的方法名，取值有"CONNECT, DELETE, GET, HEAD, OPTIONS, POST, PUT, TRACE,  TRACK",大小写不敏感；
  * url：请求的路径；
- * async:表示请求是否异步，布尔值，true表示异步请求，false表示同步请求；
+ * async:表示请求是否异步，布尔值，true表示异步请求，false表示同步请求。当请求为同步请求时，有如下限制：
+   + xhr.timeout必须为0
+   + xhr.withCredentials必须为false
+   + xhr.responseType必须为""(注意"text"也不允许）
  * username:用户名，标识一个用户；
  * password:密码，标识一个用户的凭证；
 
