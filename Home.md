@@ -3,8 +3,10 @@
 * 受同源策略的限制，不能发送跨域请求；
 * 不能发送二进制文件（如图片、视频、音频等），只能发送纯文本数据；
 * 在发送和获取数据的过程中，无法实时获取进度信息，只能判断是否完成；
+
 # XMLHttpRequest的构造函数
  ` var xhr = new XMLHttpRequest();`
+
 # XMLHttpRequest使用
 ## 1 请求(Request)
 ###  1.1 open()方法
