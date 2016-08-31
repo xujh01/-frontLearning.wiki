@@ -39,7 +39,7 @@ Level 2对Level 1 进行了改进，XMLHttpRequest Level 2中新增了以下功�
 * 默认值：0，即不设置超时。
 * 从请求开始算起，若超过timeout时间请求还没有结束（包括成功或失败），则会触发ontimeout事件，主动结束该请求。
 * 请求开始是指调用send()方法的时刻，可以在send()之后再设置timeout值，但是计时起点还是调用send()方法的时刻。
-* 请求结束是指loadend事件触发的时刻。
+* 请求结束是指onloadend事件触发的时刻。
 * 当请求为同步请求时，timeout的值必须设置为0，否则会抛错。
 
 ### 1.4 send()方法
