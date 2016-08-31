@@ -148,7 +148,7 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
    + **onloadstart**：调用xhr.send()方法后立即触发，若xhr.send()未被调用则不会触发此事件。
    + **onprogress**： xhr.upload.onprogress在上传阶段(即xhr.send()之后，xhr.readystate=2之前)触发，每50ms触发一次；xhr.onprogress在下载阶段（即xhr.readystate=3时）触发，每50ms触发一次。
    + **onabort**：当调用xhr.abort()后触发
-   +**ontimeout**：xhr.timeout不等于0，由请求开始即onloadstart开始算起，当到达xhr.timeout所设置时间请求还未结束即onloadend，则触发此事件。
+   + **ontimeout**：xhr.timeout不等于0，由请求开始即onloadstart开始算起，当到达xhr.timeout所设置时间请求还未结束即onloadend，则触发此事件。
    + **onload**： 当请求成功完成时触发，此时xhr.readystate=4。
    + **onloadend**：当请求结束（包括请求成功和请求失败）时触发。
    + **onerror**: 在请求过程中，若发生Network error则会触发此事件（若发生Network error时，上传还没有结束，则会先触发xhr.upload.onerror，再触发xhr.onerror；若发生Network error时，上传已经结束，则只会触发xhr.onerror）。注意，只有发生了网络层级别的异常才会触发此事件，对于应用层级别的异常，如响应返回的xhr.statusCode是4xx时，并不属于Network error，所以不会触发onerror事件，而是会触发onload事件。
