@@ -155,7 +155,7 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 2. 每一个XMLHttpRequest里面都有一个upload属性，而upload是一个XMLHttpRequestUpload对象。
 3. XMLHttpRequest和XMLHttpRequestUpload都继承了同一个XMLHttpRequestEventTarget接口，所以xhr和xhr.upload都有第一条列举的7个事件
 4. onreadystatechange是XMLHttpRequest独有的事件
-  ** onreadystatechange**:每当xhr.readyState改变时触发；但xhr.readyState由非0值变为0时不触发。
+  **onreadystatechange**:每当xhr.readyState改变时触发；但xhr.readyState由非0值变为0时不触发。
 
 总结：xhr一共有8个相关事件：7个XMLHttpRequestEventTarget事件+1个独有的onreadystatechange事件；而xhr.upload只有7个XMLHttpRequestEventTarget事件。
 
