@@ -172,8 +172,8 @@ interface XMLHttpRequest : XMLHttpRequestEventTarget {
 
 ### 1.2 获取响应头部（response header）
     获取响应头部的方法有两个：getAllResponseHeaders和getResponseHeader。
-* getAllResponseHeaders是获取 response 中**限制以外**（即被视为safe）的所有header字段，不是全部字段。
-* getResponseHeader是获取response 中**限制以外**的某个指定 header 字段的值，否则会抛Refused to get unsafe header的错误。另外header参数不区分大小写。
+* getAllResponseHeaders是获取 response 中被视为safe的所有header字段，不是全部字段。
+* getResponseHeader是获取response 中被视为safe的某个指定 header 字段的值，否则会抛Refused to get unsafe header的错误。另外header参数不区分大小写。
 
 ### 1.3 指定response的数据类型
     指定响应的数据类型（content-type）方法两种：调用overrideMimeType(type)和设置responseType属性。
