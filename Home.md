@@ -39,8 +39,8 @@ enum XMLHttpRequestResponseType {
   "text"
 };
 
-[Constructor,
- Exposed=(Window,DedicatedWorker,SharedWorker)]
+[Constructor, Exposed=(Window,DedicatedWorker,SharedWorker)]
+
 interface XMLHttpRequest : XMLHttpRequestEventTarget {
   // event handler
   attribute EventHandler onreadystatechange;
