@@ -11,8 +11,68 @@ Level 2对Level 1 进行了改进，XMLHttpRequest Level 2中新增了以下功�
 * 发送和获取数据时，可以获取进度信息；
 * 可以设置请求的超时时间；
 
-# XMLHttpRequest的构造函数
- ` var xhr = new XMLHttpRequest();`
+# XMLHttpRequest接口
+ ` [Exposed=(Window,DedicatedWorker,SharedWorker)]
+interface XMLHttpRequestEventTarget : EventTarget {
+  // event handlers
+  attribute EventHandler onloadstart;
+  attribute EventHandler onprogress;
+  attribute EventHandler onabort;
+  attribute EventHandler onerror;
+  attribute EventHandler onload;
+  attribute EventHandler ontimeout;
+  attribute EventHandler onloadend;
+};
+
+[Exposed=(Window,DedicatedWorker,SharedWorker)]
+interface XMLHttpRequestUpload : XMLHttpRequestEventTarget {
+};
+
+enum XMLHttpRequestResponseType {
+  "",
+  "arraybuffer",
+  "blob",
+  "document",
+  "json",
+  "text"
+};
+
+[Constructor,
+ Exposed=(Window,DedicatedWorker,SharedWorker)]
+interface XMLHttpRequest : XMLHttpRequestEventTarget {
+  // event handler
+  attribute EventHandler onreadystatechange;
+
+  // states
+  const unsigned short UNSENT = 0;
+  const unsigned short OPENED = 1;
+  const unsigned short HEADERS_RECEIVED = 2;
+  const unsigned short LOADING = 3;
+  const unsigned short DONE = 4;
+  readonly attribute unsigned short readyState;
+
+  // request
+  void open(ByteString method, USVString url);
+  void open(ByteString method, USVString url, boolean async, optional USVString? username = null, optional USVString? password = null);
+  void setRequestHeader(ByteString name, ByteString value);
+           attribute unsigned long timeout;
+           attribute boolean withCredentials;
+  readonly attribute XMLHttpRequestUpload upload;
+  void send(optional (Document or BodyInit)? body = null);
+  void abort();
+
+  // response
+  readonly attribute USVString responseURL;
+  readonly attribute unsigned short status;
+  readonly attribute ByteString statusText;
+  ByteString? getResponseHeader(ByteString name);
+  ByteString getAllResponseHeaders();
+  void overrideMimeType(DOMString mime);
+           attribute XMLHttpRequestResponseType responseType;
+  readonly attribute any response;
+  readonly attribute USVString responseText;
+  [Exposed=Window] readonly attribute Document? responseXML;
+};`
 
 # XMLHttpRequest使用
 ## 1 请求(Request)
@@ -43,18 +103,18 @@ Level 2对Level 1 进行了改进，XMLHttpRequest Level 2中新增了以下功�
 * 当请求为同步请求时，timeout的值必须设置为0，否则会抛错。
 
 ### 1.4 send()方法
- send([data = null]),发送请求，参数data用于设置请求体(request entity body)。
-* data可选类型有"ArrayBuffer,Blob,Document,string,FormData,null"。
-* 当请求方法是GET或HEAD的时候，data参数的值会被忽略。
-* data参数的数据类型会影响请求头部content-type的默认值：
-   + 如果data是 Document 类型，同时也是HTML Document类型，则content-type默认值为text/html;charset=UTF-8;否则为application/xml;charset=UTF-8；
-   + 如果data是 DOMString 类型，content-type默认值为text/plain;charset=UTF-8；
-   + 如果data是 FormData 类型，content-type默认值为multipart/form-data; boundary=[xxx]
-   + 如果data是其他类型，则不会设置content-type的默认值
+ send([body = null]),发送请求，参数data用于设置请求体(request entity body)。
+* body可选类型有"ArrayBuffer,Blob,Document,string,FormData,null"。
+* 当请求方法是GET或HEAD的时候，body参数的值会被忽略。
+* body参数的数据类型会影响请求头部content-type的默认值：
+   + 如果body是 Document 类型，同时也是HTML Document类型，则content-type默认值为text/html;charset=UTF-8;否则为application/xml;charset=UTF-8；
+   + 如果body是 DOMString 类型，content-type默认值为text/plain;charset=UTF-8；
+   + 如果body是 FormData 类型，content-type默认值为multipart/form-data; boundary=[xxx]
+   + 如果body是其他类型，则不会设置content-type的默认值
 * 在断网状态下调用send()方法，会抛错，抛错后程序不会继续执行后面的代码，所用调用send()方法时，应该用try-catch捕捉错误。
 
     `try{`
-         `xhr.send(data);`
+         `xhr.send(body);`
     `}catch(e){`
          `//do something`
     `}`
