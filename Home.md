@@ -26,9 +26,11 @@ interface XMLHttpRequestEventTarget : EventTarget {
 };
 
 interface XMLHttpRequestUpload : XMLHttpRequestEventTarget {
+
 };
 
 enum XMLHttpRequestResponseType {
+
   "",
   "arraybuffer",
   "blob",
@@ -37,11 +39,11 @@ enum XMLHttpRequestResponseType {
   "text"
 };
 
-[Constructor, Exposed=(Window,DedicatedWorker,SharedWorker)]
 
 interface XMLHttpRequest : XMLHttpRequestEventTarget {
   
  // event handler
+
   attribute EventHandler onreadystatechange;
 
   // states
@@ -75,6 +77,7 @@ interface XMLHttpRequest : XMLHttpRequestEventTarget {
   void abort();
 
   // response
+
   readonly attribute USVString responseURL;
 
   readonly attribute unsigned short status;
@@ -94,6 +97,7 @@ interface XMLHttpRequest : XMLHttpRequestEventTarget {
   readonly attribute USVString responseText;
 
   [Exposed=Window] readonly attribute Document? responseXML;
+
 };`
 
 # XMLHttpRequest使用
