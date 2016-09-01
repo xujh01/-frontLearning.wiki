@@ -31,17 +31,17 @@ interface XMLHttpRequestUpload : XMLHttpRequestEventTarget {
 
 enum XMLHttpRequestResponseType {
 
-  "",
+    "",
 
-  "arraybuffer",
+    "arraybuffer",
 
-  "blob",
+    "blob",
 
-  "document",
+    "document",
 
-  "json",
+    "json",
 
-  "text"
+    "text"
 
 };
 
@@ -104,7 +104,7 @@ interface XMLHttpRequest : XMLHttpRequestEventTarget {
 
     [Exposed=Window] readonly attribute Document? responseXML;
 
-};`
+};
 
 # XMLHttpRequest使用
 ## 1 请求(Request)
