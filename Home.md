@@ -166,7 +166,7 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 1. 触发xhr.onreadystatechange(之后每次readyState变化时，都会触发一次)
 
 2. 触发xhr.onloadstart
-   //上传阶段开始：
+   //上传阶段开始(如果send(data)中的data不为null)：
 
 3. 触发xhr.upload.onloadstart
 
@@ -175,7 +175,7 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 5. 触发xhr.upload.onload
 
 6. xhr.upload.onloadend
-   //上传结束，下载阶段开始：
+   //上传结束：
 
 7. 触发xhr.onprogress
 
@@ -197,7 +197,7 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 
 4. 触发 xhr.onprogress事件
 
-5. 触发 xhr.[onabort或ontimeout或onerror]事件
+5. 触发 xhr.onabort或ontimeout或onerror]事件
 
 6. 触发xhr.onloadend 事件
 
