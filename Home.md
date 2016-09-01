@@ -91,8 +91,8 @@ Level 2对Level 1 进行了改进，XMLHttpRequest Level 2中新增了以下功�
    + "text": String字符串;
    + "document":Document对象,希望返回 XML 格式数据时使用;
    + "json":javascript 对象，存在兼容性问题，IE10/IE11不支持;
-   + "blob":Blob对象;
-   + "arrayBuffer":ArrayBuffer对象
+   + "blob":Blob对象(BLOB (binary large object)，表示二进制大对象,用于文件的二进制传输，构造函数 new Blob(arraybuffer,type)
+   + "arraybuffer":ArrayBuffer对象(ArrayBuffer表示二进制数据的原始缓冲区，该缓冲区用于存储各种类型化数组的数据,简单来说就是装着2进制数据的对象，与Blob的区别：可以用ArrayBuffer生成Blob)
 * 如果当前请求状态为LOADING或DONE，调用overrideMimeType()或设置responseType抛错。
 
 ### 1.4 获取响应(response)数据
