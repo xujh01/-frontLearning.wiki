@@ -13,18 +13,20 @@ Level 2对Level 1 进行了改进，XMLHttpRequest Level 2中新增了以下功�
 
 # XMLHttpRequest接口
  ` [Exposed=(Window,DedicatedWorker,SharedWorker)]
+
 interface XMLHttpRequestEventTarget : EventTarget {
-  // event handlers
-  attribute EventHandler onloadstart;
-  attribute EventHandler onprogress;
-  attribute EventHandler onabort;
-  attribute EventHandler onerror;
-  attribute EventHandler onload;
-  attribute EventHandler ontimeout;
-  attribute EventHandler onloadend;
+    // event handlers
+    attribute EventHandler onloadstart;
+    attribute EventHandler onprogress;
+    attribute EventHandler onabort;
+    attribute EventHandler onerror;
+    attribute EventHandler onload;
+    attribute EventHandler ontimeout;
+    attribute EventHandler onloadend;
 };
 
 [Exposed=(Window,DedicatedWorker,SharedWorker)]
+
 interface XMLHttpRequestUpload : XMLHttpRequestEventTarget {
 };
 
