@@ -126,7 +126,7 @@ interface XMLHttpRequest : XMLHttpRequestEventTarget {
 * setRequestHeader可以调用多次，最终的值不会采用覆盖override的方式，而是采用追加append的方式。
 
 ### 1.3 设置请求的超时时间
-通过设置timeout属性来设置请求的超时时间，主动结束终止请求。
+通过设置timeout属性来设置请求的超时时间，主动终止请求。
 * 单位：milliseconds 毫秒。
 * 默认值：0，即不设置超时。
 * 从请求开始算起，若超过timeout时间请求还没有结束（包括成功或失败），则会触发ontimeout事件，主动结束该请求。
@@ -135,7 +135,7 @@ interface XMLHttpRequest : XMLHttpRequestEventTarget {
 * 当请求为同步请求时，timeout的值必须设置为0，否则会抛错。
 
 ### 1.4 send()方法
- send([body = null]),发送请求，参数data用于设置请求体(request entity body)。
+ send([body = null]),发送请求，参数body 用于设置请求体(request entity body)。
 * body可选类型有"ArrayBuffer,Blob,Document,string,FormData,null"。
 * 当请求方法是GET或HEAD的时候，body参数的值会被忽略。
 * body参数的数据类型会影响请求头部content-type的默认值：
@@ -258,15 +258,16 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 1. 触发xhr.onreadystatechange(之后每次readyState变化时，都会触发一次)
 
 2. 触发xhr.onloadstart
-   //上传阶段开始(如果send(data)中的data不为null)：
 
-3. 触发xhr.upload.onloadstart
+   //上传阶段开始(如果send(body)中的body不为null)：
 
-4. 触发xhr.upload.onprogress
+   3. 触发xhr.upload.onloadstart
 
-5. 触发xhr.upload.onload
+   4. 触发xhr.upload.onprogress
 
-6. xhr.upload.onloadend
+   5. 触发xhr.upload.onload
+
+   6. xhr.upload.onloadend
    //上传结束：
 
 7. 触发xhr.onprogress
@@ -289,7 +290,7 @@ xhr相关事件有很多，下面是XMLHttpRequest接口定义代码：
 
 4. 触发 xhr.onprogress事件
 
-5. 触发 xhr.onabort或ontimeout或onerror]事件
+5. 触发 xhr.[onabort或ontimeout或onerror]事件
 
 6. 触发xhr.onloadend 事件
 
