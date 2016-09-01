@@ -12,9 +12,9 @@ Level 2对Level 1 进行了改进，XMLHttpRequest Level 2中新增了以下功�
 * 可以设置请求的超时时间；
 
 # XMLHttpRequest接口
- ` [Exposed=(Window,DedicatedWorker,SharedWorker)]
-
+ ` 
 interface XMLHttpRequestEventTarget : EventTarget {
+
     // event handlers
     attribute EventHandler onloadstart;
     attribute EventHandler onprogress;
@@ -24,8 +24,6 @@ interface XMLHttpRequestEventTarget : EventTarget {
     attribute EventHandler ontimeout;
     attribute EventHandler onloadend;
 };
-
-[Exposed=(Window,DedicatedWorker,SharedWorker)]
 
 interface XMLHttpRequestUpload : XMLHttpRequestEventTarget {
 };
@@ -42,7 +40,8 @@ enum XMLHttpRequestResponseType {
 [Constructor, Exposed=(Window,DedicatedWorker,SharedWorker)]
 
 interface XMLHttpRequest : XMLHttpRequestEventTarget {
-  // event handler
+  
+ // event handler
   attribute EventHandler onreadystatechange;
 
   // states
@@ -65,9 +64,9 @@ interface XMLHttpRequest : XMLHttpRequestEventTarget {
 
   void setRequestHeader(ByteString name, ByteString value);
 
-           attribute unsigned long timeout;
+  attribute unsigned long timeout;
 
-           attribute boolean withCredentials;
+  attribute boolean withCredentials;
 
   readonly attribute XMLHttpRequestUpload upload;
 
@@ -88,7 +87,7 @@ interface XMLHttpRequest : XMLHttpRequestEventTarget {
 
   void overrideMimeType(DOMString mime);
 
-           attribute XMLHttpRequestResponseType responseType;
+  attribute XMLHttpRequestResponseType responseType;
 
   readonly attribute any response;
 
